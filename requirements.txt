@@ -5,4 +5,4 @@
 visin-fusion[visin,onnx]==0.8.0
 visin==0.13.0
 # Imported directly by train.py; keep independent of fusion's optional extras.
-python-dotenv==1.2.1
+python-dotenv==1.2.4
