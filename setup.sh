@@ -5,12 +5,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 if ! command -v uv >/dev/null; then
-    curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh   # into ~/.local/bin, .bashrc untouched
+    # A fixed installer version, like the pinned GitHub Actions; into ~/.local/bin, .bashrc untouched
+    curl -LsSf https://astral.sh/uv/0.13.13/install.sh | env UV_NO_MODIFY_PATH=1 sh
     export PATH="$HOME/.local/bin:$PATH"
 fi
 
 uv venv --python 3.11 .venv
-uv pip install --python .venv/bin/python -r requirements.txt
+# Exactly the locked versions (and hashes), so every install trains with the same packages
+uv pip sync --python .venv/bin/python requirements.lock
 
 if [ ! -f .env ]; then
     cp .env.example .env

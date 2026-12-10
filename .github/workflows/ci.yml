@@ -19,3 +19,13 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python train.py --help
       - run: bash -n setup.sh slurm.sh
+      - name: The lock matches requirements.txt
+        # Recompiled from the lock itself, so uv keeps every version it can: only a change to requirements.txt
+        # that the lock does not satisfy shows up. Compared by name and version, not by hash lists.
+        run: |
+          python -m pip install 'uv==0.13.13'
+          cp requirements.lock "$RUNNER_TEMP/recompiled.lock"
+          uv pip compile requirements.txt -o "$RUNNER_TEMP/recompiled.lock" --python-version 3.11 \
+            --python-platform x86_64-unknown-linux-gnu --generate-hashes -q
+          diff <(grep -E '^[a-z0-9]' requirements.lock) <(grep -E '^[a-z0-9]' "$RUNNER_TEMP/recompiled.lock") \
+            || { echo "::error::requirements.lock is out of date: recompile it with the command at its top"; exit 1; }

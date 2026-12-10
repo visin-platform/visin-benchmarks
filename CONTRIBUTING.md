@@ -16,10 +16,13 @@ ruff check .
 bash -n setup.sh slurm.sh
 ```
 
-For real training, follow the README and install `requirements.txt` with
-`./setup.sh`. Record the dataset, config, GPU, package versions, seed, and command
-when reporting a result. Training and dataset downloads are separate from CI.
-The top-level dependencies are pinned; transitive dependencies are not locked.
+For real training, follow the README: `./setup.sh` installs `requirements.lock`, every package at a locked
+version. Record the dataset, config, GPU, commit, seed, and command when reporting a result. Training and
+dataset downloads are separate from CI.
+
+To change a dependency, edit `requirements.txt` and recompile the lock with the command at its top. CI fails when
+the lock no longer matches `requirements.txt`, which is also what a Dependabot bump of `requirements.txt` shows
+until someone recompiles the lock on its branch.
 
 When changing a benchmark setting, explain the scientific reason and update the
 README's tables if needed. Preserve unique log directories and the RGB/LiDAR/fusion

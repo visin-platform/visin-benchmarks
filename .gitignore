@@ -20,4 +20,4 @@ dist/
 *.pt
 *.onnx
 .DS_Store
-slurm.sh
+slurm.local.sh

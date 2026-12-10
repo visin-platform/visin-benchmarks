@@ -17,7 +17,7 @@ configs/<dataset>/<model>/<mode>.json   54 configs: one file is one training, ev
 configs/<dataset>/dataset.json          the dataset's classes and splits (the downloaded archives have none)
 train.py                                download a dataset; run configs
 slurm.sh                                train.py as a SLURM job
-setup.sh, requirements.txt              create .venv with pinned direct dependencies
+setup.sh, requirements.lock             create .venv with every package at a locked version
 .env.example                            Visin address, your key, where data goes
 ```
 
@@ -90,9 +90,9 @@ shows the same: the run's page fills in as each epoch finishes.
 
 - **An account is required**: `slurm.sh` sets none, so set `SBATCH_ACCOUNT` (step 1) or pass `-A <account>`. A
   cluster that requires an account refuses the job without one.
-- **Edit the `#SBATCH` lines in `slurm.sh`** for your cluster, e.g. a partition. Add a `module load` if the GPUs
-  need one. The script requests one generic GPU; select a GPU with sufficient memory
-  for your config and set your cluster's partition/account when submitting.
+- **Your cluster's settings** (a partition, a GPU type, an e-mail address, a `module load`): copy `slurm.sh` to
+  `slurm.local.sh`, which git ignores, edit its `#SBATCH` lines, and submit that instead. `slurm.sh` requests one
+  generic GPU; choose one with enough memory for the config.
 - **Compute nodes that cannot reach Visin**: put `VISIN_MODE=offline` in `.env`. Reports and the checkpoint upload
   then wait on disk, and `visin sync` on the login node sends them.
 - **A job that is killed** is trained from scratch when submitted again. To continue it instead, set
@@ -193,9 +193,9 @@ python3 -m unittest discover -s tests -v
 ```
 
 This suite is run from a checkout; it is not published as a Python package.
-The requirements pin direct packages, but do not lock transitive dependencies.
-For comparable results, keep the commit and a `pip freeze` snapshot alongside
-your hardware and run settings.
+`setup.sh` installs `requirements.lock`: every package, transitive ones and CUDA wheels included, at one version
+with its hash. The commit therefore names the whole environment; keep it alongside your hardware and run
+settings for comparable results.
 
 ## License
 

@@ -1,0 +1,18 @@
+# New versions arrive as pull requests. A pip bump edits requirements.txt only: recompile requirements.lock on
+# its branch (the command is at the lock's top) before merging, or CI's lock check fails.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
