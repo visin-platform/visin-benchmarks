@@ -21,8 +21,7 @@ version. Record the dataset, config, GPU, commit, seed, and command when reporti
 dataset downloads are separate from CI.
 
 To change a dependency, edit `requirements.txt` and recompile the lock with the command at its top. CI fails when
-the lock no longer matches `requirements.txt`, which is also what a Dependabot bump of `requirements.txt` shows
-until someone recompiles the lock on its branch.
+the lock no longer matches `requirements.txt`.
 
 When changing a benchmark setting, explain the scientific reason and update the
 README's tables if needed. Preserve unique log directories and the RGB/LiDAR/fusion
